@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>위스키 보유 재고 — 하하호호</title>
-<meta name="description" content="보유 위스키 119종 120병 — 취향 축·지역별 재고 목록">
+<meta name="description" content="보유 위스키 199종 203병 — 취향 축·지역별 재고 목록">
 <meta name="theme-color" content="#14100c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314100c'/%3E%3Cpath d='M10 7h12l-1.6 8.5a4.6 4.6 0 0 1-9 0z' fill='%23c08430'/%3E%3Crect x='14.6' y='19' width='2.8' height='5' fill='%23c08430'/%3E%3Crect x='11' y='23.5' width='10' height='2.2' rx='1.1' fill='%23c08430'/%3E%3C/svg%3E">
 <style>
@@ -84,12 +84,12 @@
 <body>
 <div class="wrap">
 
-<nav class="nav"><a href="./">취향 프로파일</a><a href="cellar.html" aria-current="page">보유 재고 119종</a></nav>
+<nav class="nav"><a href="./">취향 프로파일</a><a href="cellar.html" aria-current="page">보유 재고 199종</a></nav>
 
 <header>
   <p class="eyebrow">Cellar Inventory</p>
-  <h1>보유 위스키 119종 · 120병</h1>
-  <p class="meta">2026년 8월 8일 기준 · 취향 프로파일 v4.2와 연동 · Glenturret 15 2024만 2병 · 최근 시음 반영: 류카 싱글몰트 2025</p>
+  <h1>보유 위스키 199종 · 203병</h1>
+  <p class="meta">2026년 12월 25일 기준 · 취향 프로파일 v4.3과 연동 · 2병씩 있는 것 4종 · 최근 시음 반영: 류카 싱글몰트 2025</p>
 </header>
 
 <div class="kpi">
@@ -100,8 +100,8 @@
 </div>
 
 <p class="meta" style="margin:-8px 0 16px;font-size:12.5px">
-  점수 기록 29병 중 <strong style="color:var(--ink2)">12병은 셀러에 없습니다</strong> — 다 마셨거나 바에서 시음한 것.
-  라프로익 25 CS(91) · 글렌드로낙 PX 30(87) · 스프링뱅크 로컬발리 10(81) · 스프링뱅크 10 피노(80) · 스프링뱅크 18 2026(80) ·
+  점수 기록 29병 중 <strong style="color:var(--ink2)">13병은 셀러에 없습니다</strong> — 다 마셨거나 바에서 시음한 것.
+  라프로익 25 CS(91, 보유한 2023 에디션과 같은지 확인 필요) · W&amp;M 글렌그란트 21(82) · 글렌드로낙 PX 30(87) · 스프링뱅크 로컬발리 10(81) · 스프링뱅크 10 피노(80) · 스프링뱅크 18 2026(80) ·
   모틀락 16(79) · 부나하벤 12(78) · 로얄 브라클라 18(78) · 맥캘란 클래식 컷 2024(77) · 레드브레스트 15(75) · Hidden Spirits Burnside 36(75) · W&amp;M 링크우드 16 PX(80)
 </p>
 
@@ -126,7 +126,7 @@
 <div id="list"></div>
 
 <footer>
-  위스키 보유 재고 · 2026.08.08 · 개봉 상태는 아직 미반영 (약 절반 개봉, 목록 공유 예정)<br>
+  위스키 보유 재고 · 2026.12.25 · 개봉 상태는 아직 미반영<br>
   <span style="color:var(--ink2)">비선호</span> = 본인이 명시적으로 안 맞는다고 기록 · <span style="color:var(--ink2)">확인 필요</span> = 배치·라인명·도수 미확정
 </footer>
 
@@ -138,142 +138,225 @@
 const AX = {
   IB:"독립병입 · 한정", PEATH:"고숙성 피트 (18년+)", PEAT:"피트", CAMP:"캠벨타운",
   SHERRY:"셰리 · 하이랜드/스페이사이드 공식", CASK:"버번캐스크 · 논피트 공식", WAXY:"왁시",
-  BLEND:"블렌디드 스카치", JP:"일본", KR:"한국 · 한일 협업", TW:"대만", BOURBON:"버번 · 테네시", RYE:"라이"
+  BLEND:"블렌디드 스카치", JP:"일본", KR:"한국 · 한일 협업", TW:"대만", BOURBON:"버번 · 테네시", RYE:"라이",
+  WORLD:"유럽 · 기타 월드", SPIRIT:"브랜디 · 소주 · 기타"
 };
-const AXORDER = ["IB","PEATH","PEAT","CAMP","WAXY","SHERRY","CASK","BLEND","JP","KR","TW","BOURBON","RYE"];
-const RGORDER = ["아일라 · 아일랜드 · 피트","캠벨타운","로우랜드","하이랜드 · 스페이사이드 공식","독립병입 · 한정","블렌디드 스카치","일본","한국 · 한일 협업","대만","버번 · 테네시","라이"];
+const AXORDER = ["IB","PEATH","PEAT","CAMP","WAXY","SHERRY","CASK","BLEND","JP","KR","TW","BOURBON","RYE","WORLD","SPIRIT"];
+const RGORDER = ["아일라 · 아일랜드 · 피트","캠벨타운","로우랜드","하이랜드 · 스페이사이드 공식","독립병입 · 한정","블렌디드 스카치","일본","한국 · 한일 협업","대만","버번 · 테네시","라이","유럽 · 기타 월드","브랜디 · 소주 · 기타"];
 
 const D=[
  // name, sub(부가정보), axis, region, score(null=미채점), flag('bad'|'chk'|null), qty
- ["Laphroaig PX Cask","1L","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
- ["Laphroaig 10 Year Old Cask Strength Batch 15","56.5% · 거친 메디시널과 알코올","PEAT","아일라 · 아일랜드 · 피트",null,"bad",1],
- ["Laphroaig 14 Year Old Willem Dafoe Limited Edition","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Glenturret 14 Year Old Peat Smoked 2025","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Highland Park Seoul Edition #3 19 Year Old Cask Strength","고숙성 HP · CS","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
+ ["SMWS 4.396 Heather Ember 25 Year Old","49.5% · Highland Park · 개인 최고점","IB","아일라 · 아일랜드 · 피트",92,null,1],
+ ["Signatory Decanter Highland Park 2006 18 Year Old","52%","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Highland Park 18 Year Old Travel Edition","","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Highland Park Heather Cask Strength","63.6% · 정확한 영문 제품명 확인 필요","PEAT","아일라 · 아일랜드 · 피트",null,"chk",1],
+ ["Talisker 25 Year Old","45.8% · 750ml","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Talisker 18 Year Old","해풍·후추·과실의 조화","PEATH","아일라 · 아일랜드 · 피트",82,null,2],
+ ["Machrie Moor Cask Strength","56.2%","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Ardbeg 2008 17 Year Old Single Cask #4822 Moscatel","2008 · 1st 필 모스카텔 바리크 #4822 · 대물상회 단독","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Ardbeg Seann Creag 21 Year Old","46.8%","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Ardbeg Traigh Bhan 19 Year Old Batch 7","","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
  ["Ardbeg Uigeadail","","PEAT","아일라 · 아일랜드 · 피트",80,null,1],
  ["Ardbeg Smoketrails Smokiverse","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
  ["Ardbeg Dolce","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
- ["Ardbeg Traigh Bhan 19 Year Old Batch 7","","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Laphroaig 25 Year Old Cask Strength 2023","47.3% · 시음 91점과 같은 에디션인지 확인 필요","PEATH","아일라 · 아일랜드 · 피트",null,"chk",1],
+ ["Laphroaig 14 Year Old Willem Dafoe Limited Edition","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Laphroaig 15 Year Old","46%","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Laphroaig 10 Year Old Cask Strength Batch 15","56.5% · 거친 메디시널과 알코올","PEAT","아일라 · 아일랜드 · 피트",null,"bad",1],
  ["Lagavulin Distillers Edition","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
- ["Talisker 10 Year Old","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
- ["Talisker 18 Year Old","해풍·후추·과실의 조화","PEATH","아일라 · 아일랜드 · 피트",82,null,1],
- ["Caol Ila Distillers Edition","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
- ["Caol Ila 2003 Gordon & MacPhail","독립병입","IB","아일라 · 아일랜드 · 피트",null,null,1],
- ["Silver Seal Caol Ila 2009 15 Year Old","52.8% · Cask #2101024 · Italian Wildlife","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Bowmore 20 Year Old Captivo Oak Voyage","50.8%","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
  ["Bowmore 18 Year Old","","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
- ["Bruichladdich 18 Year Old","논피트","CASK","아일라 · 아일랜드 · 피트",null,null,1],
- ["Highland Park 18 Year Old Travel Edition","","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
- ["Highland Park Seoul Edition #3 19 Year Old Cask Strength","고숙성 HP · CS","PEATH","아일라 · 아일랜드 · 피트",null,null,1],
- ["Highland Park Heather Cask Strength","정확한 영문 제품명 확인 필요","PEAT","아일라 · 아일랜드 · 피트",null,"chk",1],
- ["Glenturret 14 Year Old Peat Smoked 2025","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
- ["Octomore 14.3","저숙성 고도수 피트","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Liquid Treasures Bunnahabhain 2009 17 Year Old","62.7% · 2009/2026 셰리 벗","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Thompson Bros Bunnahabhain 12 Year Old Pride of Islay","46.1% · 프라이드 오브 아일라 마데이라 캐스크","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Duncan Taylor An Islay 2009 16 Year Old","54.1% · PX · 화성 단독","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Caol Ila 2003 Gordon & MacPhail","독립병입","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["The Single Cask Caol Ila 2008 15 Year Old","55.6% · 2008/2023 레드와인 배럴 · WB002 · 74/133","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Silver Seal Caol Ila 2009 15 Year Old","52.8% · Cask #2101024 · Italian Wildlife","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Caol Ila 2012 위스키내비 십이지신도 닭","56.6% · #307428B","IB","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Bruichladdich Black Art 10.1 29 Year Old","45.1%","CASK","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Bruichladdich 18 Year Old Re/Define","논피트","CASK","아일라 · 아일랜드 · 피트",null,null,1],
  ["Octomore 16.2","첫인상 대비 재고 후 하향","PEAT","아일라 · 아일랜드 · 피트",80,null,1],
- ["SMWS 4.396 Heather Ember 25 Year Old","49.5% · Highland Park · 개인 최고점","IB","아일라 · 아일랜드 · 피트",92,null,1],
+ ["Octomore 14.3","저숙성 고도수 피트","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Laphroaig PX Cask","1L","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Talisker 10 Year Old","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
+ ["Caol Ila Distillers Edition","","PEAT","아일라 · 아일랜드 · 피트",null,null,1],
 
+ ["Springbank 15 Year Old","","CAMP","캠벨타운",80,null,1],
+ ["Springbank 12 Year Old Cask Strength","54.1% · 배치 확인 필요","CAMP","캠벨타운",null,"chk",1],
+ ["Springbank 5 Year Old 100 Proof","롱로우 100 Proof보다 나았음","CAMP","캠벨타운",null,null,1],
+ ["Kilkerran 16 Year Old 2025 Release","","CAMP","캠벨타운",null,null,1],
  ["Kilkerran 8 Year Old Cask Strength Sherry Cask","","CAMP","캠벨타운",null,null,1],
  ["Kilkerran 8 Year Old Cask Strength Bourbon Cask","","CAMP","캠벨타운",null,null,1],
  ["Kilkerran Heavily Peated Cask Strength Batch 13","","CAMP","캠벨타운",null,null,1],
- ["Kilkerran 16 Year Old 2025 Release","","CAMP","캠벨타운",null,null,1],
- ["Springbank 5 Year Old 100 Proof","롱로우 100 Proof보다 나았음","CAMP","캠벨타운",null,null,1],
- ["Springbank 12 Year Old Cask Strength","배치와 도수 확인 필요","CAMP","캠벨타운",null,"chk",1],
- ["Springbank 15 Year Old","","CAMP","캠벨타운",80,null,1],
+ ["Glen Scotia 15 Year Old","46%","CAMP","캠벨타운",null,null,1],
 
  ["Lochlea Cask Strength Batch 3","","CASK","로우랜드",null,null,1],
+ ["Auchentoshan 18 Year Old","43%","CASK","로우랜드",null,null,1],
 
- ["Benromach 15 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Aultmore 12 Year Old Sherry Finish","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glendronach 21 Year Old Parliament 신형","구형과 직접 비교 가능한 페어","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glendronach 21 Year Old Parliament 구형","신형과 직접 비교 가능한 페어","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glendronach 18 Year Old Oloroso","46%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glendronach Ode to the Dark","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glendronach 15 Year Old Revival","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenlivet 19 Year Old Small Batch Collection Batch 2.2 Cask Strength","57% · 인덜전트 초콜릿","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenlivet 19 Year Old Caskmasters Collection","48% · 스코티시 오크 피니시","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenlivet 12 Year Old First Fill American Oak","40% · 200주년 라벨","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glengoyne 25 Year Old","48%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glengoyne 18 Year Old","신형","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
+ ["Glengoyne 16 Year Old Mizunara","53.4%","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glengoyne Cask Strength Batch 010","59.5%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glengoyne 2007 Single Cask #977 Korea Exclusive","53.8% · 롯데칠성 · #977 · 2007/2025 · 144/285","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenfiddich 22 Year Old Gran Cortes","44.3% · 레어 셰리 캐스크 피니시","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenfiddich 21 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenfiddich 18 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenfiddich 26 Year Old Grande Couronne","43.8% · 꼬냑 캐스크 피니시","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenfarclas 25 Year Old","43%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenfarclas 25 Year Old Cask Strength Japan Batch 2","54.7%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenmorangie Signet Single Cask #50206","55.5% · 리필 버번 배럴 피니시 · #50206 · 135/248 · 2026.04 병입","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenmorangie 18 Year Old Extremely Rare","","CASK","하이랜드 · 스페이사이드 공식",79,null,1],
+ ["Glenmorangie × Harrison Ford Limited Edition","","CASK","하이랜드 · 스페이사이드 공식",null,null,2],
+ ["Glen Grant 15 Year Old Batch Strength 1st Edition","50% · 공식병입","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
  ["Balvenie 12 Year Old Single Barrel","","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Clynelish 14 Year Old","왁시 축의 유일한 병","WAXY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Dalmore Cigar Malt Reserve","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Dalmore King Alexander III","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Ballantine’s Glenburgie 16 Year Old Small Batch 2","","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Macallan 18 Year Old Sherry Oak 2024","43%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Macallan 15 Year Old Double Cask 2024","완성도는 있으나 평면적","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
+ ["Macallan 12 Year Old 110 Proof 2025","물 2–3방울로 밸런스 개선","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Macallan Classic Cut 2025","50.6%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Royal Brackla 21 Year Old","12·18년보다 최상으로 지목 · 점수 미기재","SHERRY","하이랜드 · 스페이사이드 공식",null,"chk",1],
+ ["Royal Brackla 12 Year Old","짧지만 기분 좋은 너티함","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
+ ["GlenAllachie 2006 18 Year Old PX Hogshead","Whisky Cognac Club 18주년","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["GlenAllachie 18 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["GlenAllachie 15 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
+ ["GlenAllachie 15 Year Old Billy Walker Select Korea Exclusive","48% · 빌리 워커 셀렉트 · PX · 올로로소","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["GlenAllachie 11 Year Old 뱀의 해","48% · PX·올로로소·버진오크 피니시","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["GlenAllachie 2012 Cuvée Cask Finish","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glenturret 15 Year Old 2024 Release","50.8%","CASK","하이랜드 · 스페이사이드 공식",null,null,2],
+ ["Glenturret 12 Year Old 2024 Release","46.4%","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Clynelish 14 Year Old","","WAXY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Clynelish 10 Year Old Special Release 2023","57.5% · 재즈 크레센도","WAXY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Old Pulteney 18 Year Old","46%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
  ["Dalmore Luminary No.3 17 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Dalmore King Alexander III","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Dalmore Cigar Malt Reserve","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Tamdhu 18 Year Old","맥캘란 15 DC보다 좋음 · 점수 미기재","SHERRY","하이랜드 · 스페이사이드 공식",null,"chk",1],
+ ["Benromach 15 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Benromach 12 Year Old Cask Strength","58.9% · 퍼스트필","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Aberlour 2005 16 Year Old Single Cask #219226","65.8% · 셰리 벗 #219226 · 223/438","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Ardnamurchan 2019 6 Year Old Single Cask #2102","58.9% · 피티드 퍼스트필 PX #2102 · 315병 · 로튼글라스×술수노 단독","PEAT","하이랜드 · 스페이사이드 공식",null,null,1],
  ["Edradour 12 Year Old Cask Strength","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
  ["Edradour 10 Year Old Sauvignon Cask","와인 캐스크","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["GlenAllachie 11 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["GlenAllachie 15 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
- ["GlenAllachie 18 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["GlenAllachie 2012 Cuvée Cask Finish","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["GlenAllachie 2006 18 Year Old PX Hogshead","Whisky Cognac Club 18주년","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Glen Garioch 15 Year Old Sherry Cask Matured","53.7%","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
+ ["Aultmore 12 Year Old Sherry Finish","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
  ["GlenAllachie 2005 18 Year Old PX Puncheon","Billy Walker in Seoul","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glendronach 15 Year Old Revival","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glendronach 21 Year Old Parliament 구형","신형과 직접 비교 가능한 페어","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glendronach 21 Year Old Parliament 신형","구형과 직접 비교 가능한 페어","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glendronach Ode to the Dark","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glenfiddich 18 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glenfiddich 21 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glen Garioch 15 Year Old","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glen Grant 15 Year Old","공식병입","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
  ["Glenburgie 18 Year Old","","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Ballantine’s Glenburgie 16 Year Old Small Batch 2","","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glengoyne 10 Year Old Cask Strength","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
  ["Glengoyne Legacy Series Chapter Three","","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glengoyne 18 Year Old","신형","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
- ["Glengoyne 25 Year Old","보유 중 25년 이상 2종 중 하나","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glenmorangie 18 Year Old Extremely Rare","","CASK","하이랜드 · 스페이사이드 공식",79,null,1],
- ["Glenmorangie × Harrison Ford Limited Edition","","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glenturret 12 Year Old 2023 Release","","CASK","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Glenturret 15 Year Old 2024 Release","2병 보유","CASK","하이랜드 · 스페이사이드 공식",null,null,2],
- ["Macallan 12 Year Old 110 Proof 2025","물 2–3방울로 밸런스 개선","SHERRY","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Macallan 15 Year Old Double Cask 2024","완성도는 있으나 평면적","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
- ["Macallan 18 Year Old 2024","세부 라인명 확인 필요","SHERRY","하이랜드 · 스페이사이드 공식",null,"chk",1],
- ["Michel Couvreur Old Aged","","IB","하이랜드 · 스페이사이드 공식",null,null,1],
- ["Tamdhu 18 Year Old","맥캘란 15 DC보다 좋음 · 점수 미기재","SHERRY","하이랜드 · 스페이사이드 공식",null,"chk",1],
- ["Royal Brackla 12 Year Old","짧지만 기분 좋은 너티함","SHERRY","하이랜드 · 스페이사이드 공식",80,null,1],
- ["Royal Brackla 21 Year Old","12·18년보다 최상으로 지목 · 점수 미기재","SHERRY","하이랜드 · 스페이사이드 공식",null,"chk",1],
 
- ["Wilson & Morgan Glen Grant 21 Year Old","2003 · 독립병입 고숙성","IB","독립병입 · 한정",82,null,1],
+ ["Signatory × The Nectar Glenlivet 2006 20 Year Old","55% · 시그너토리×더 넥타 20주년 · 2006/2026 셰리 혹스헤드","IB","독립병입 · 한정",null,null,1],
+ ["Deanston 2011 Oloroso Hogshead #998 우양 셀렉션","61.2% · 올로로소 혹스헤드 #998","IB","독립병입 · 한정",null,null,1],
  ["Cadenhead’s Enigma Speyside 12 Year Old SPY.4.A","50% · Oloroso Hogsheads · 2013–2026","IB","독립병입 · 한정",null,null,1],
- ["Club Qing Monochrome Essence 12 Year Old","46.5% · Highland Distilleries · 2nd Fill PX Quarter Cask","IB","독립병입 · 한정",null,null,1],
- ["Wilson & Morgan Linkwood 18 Year Old","2007–2025 · 56.6% · Cask #804120 · No.034/229 · 리필 호그스헤드 + 1st fill 올로로소 5년 피니시 · 2026.07 구매 ₩300,000 · 개봉 · 잠정 점수, 2~3주 뒤 확정","IB","독립병입 · 한정",81,"chk",1],
+ ["Signatory Un-Chillfiltered Craigellachie 2009 16 Year Old","퍼스트필 버번 · 2026.06","IB","독립병입 · 한정",null,null,1],
+ ["Abyss Glen Elgin 2004 22 Year Old","54.2% · #801337 · 127병","IB","독립병입 · 한정",null,null,1],
  ["Glasgow 1770 6 Year Old Korea Edition","","CASK","독립병입 · 한정",null,null,1],
+ ["Wilson & Morgan Linkwood 18 Year Old","2007–2025 · 56.6% · Cask #804120 · No.034/229 · 리필 호그스헤드 + 1st fill 올로로소 5년 피니시 · 2026.07 구매 ₩300,000 · 개봉 · 잠정 점수, 2~3주 뒤 확정","IB","독립병입 · 한정",81,"chk",1],
+ ["Wilson & Morgan Glen Moray 2006 18 Year Old","54.8% · 2006 · 올로로소 셰리 피니시 · #72007","IB","독립병입 · 한정",null,null,1],
+ ["Wilson & Morgan Glenlossie 2008 16 Year Old","53.7% · 2008 · PX 셰리 피니시 · #2399","IB","독립병입 · 한정",null,null,1],
+ ["Wilson & Morgan Mannochmore 2010 15 Year Old","55.3% · 2010 · 올로로소 셰리 피니시 · #12069/70 · 코리아 단독 N.3","IB","독립병입 · 한정",null,null,1],
+ ["Club Qing Monochrome Essence 12 Year Old","46.5% · Highland Distilleries · 2nd Fill PX Quarter Cask","IB","독립병입 · 한정",null,null,1],
 
+ ["Dewar’s Double Double 21 Year Old","46% · 올로로소 피니시 · 500ml","BLEND","블렌디드 스카치",null,null,1],
+ ["Compass Box Miniature Set","","BLEND","블렌디드 스카치",null,null,2],
  ["Johnnie Walker Green Label","","BLEND","블렌디드 스카치",null,null,1],
  ["Johnnie Walker Blue Label 구형","43%","BLEND","블렌디드 스카치",null,null,1],
  ["Royal Salute 21 Year Old","","BLEND","블렌디드 스카치",null,null,1],
 
- ["Yamazaki 12 Year Old","","JP","일본",null,null,1],
- ["Hakushu 12 Year Old","","JP","일본",null,null,1],
- ["Nikka From the Barrel","","JP","일본",null,null,1],
- ["Nikka Taketsuru","","JP","일본",null,null,1],
+ ["Hibiki 21 Year Old","43%","JP","일본",null,null,1],
+ ["Suntory Royal 말띠 도자기 보틀","","JP","일본",null,null,1],
  ["Nikka Yoichi 10 Year Old","","JP","일본",null,null,1],
  ["Nikka Miyagikyo 10 Year Old","","JP","일본",null,null,1],
+ ["Nikka Taketsuru","","JP","일본",null,null,1],
  ["Ichiro’s Malt & Grain Single Cask","단일캐스크","JP","일본",84,null,1],
- ["Chiyomusubi Rintaro Heavy Char 3 Year Old","","JP","일본",null,null,1],
- ["Genshu Yakusugi","","JP","일본",null,null,1],
+ ["Komagatake Korean Landscape #01","59% · 6년 · 1st 필 올로로소 펀천 #BT3440 · 304/490","JP","일본",null,null,1],
+ ["Sakurao Single Cask #7167 Korea Exclusive","60% · 포트와인 #7167 · 117/364","JP","일본",null,null,1],
  ["RYUKA Single Malt 2025","58% · 포도·건포도·푸룬 · 감칠맛 · 피니시의 아와모리 같은 저숙성 발효감 · 2026.07 구매 ₩330,000 · 2026.08 시음 82점","JP","일본",82,null,1],
+ ["Chiyomusubi Rintaro Heavy Char 3 Year Old","","JP","일본",null,null,1],
+ ["Yamazaki 12 Year Old","","JP","일본",null,null,1],
+ ["Hakushu 12 Year Old","","JP","일본",null,null,1],
+ ["Yamazaki Peated Malt Spanish Oak Kogei Collection 2024","48% · 면세 전용","JP","일본",null,null,1],
+ ["Genshu Yakusugi","","JP","일본",null,null,1],
+ ["Nikka From the Barrel","","JP","일본",null,null,1],
 
  ["KIWON Batch 7 Cask Strength","기원","KR","한국 · 한일 협업",79,null,1],
  ["KIWON Signature","기원","KR","한국 · 한일 협업",74,null,1],
+ ["Kim Chang Soo eX CASK Octave Release No.02","48.1%","KR","한국 · 한일 협업",null,null,1],
+ ["데일리샷 익스클루시브 트리플 셰리 캐스크 CS","60.4% · 다농바이오","KR","한국 · 한일 협업",null,null,1],
+ ["Craftbros × 화심주조 JEGI IPA New Born","56.7% · 500ml","KR","한국 · 한일 협업",null,null,1],
+ ["Craftbros New Born × 위스키내비","57.7% · 겨울 일러스트 라벨 · 500ml","KR","한국 · 한일 협업",null,null,1],
+ ["추사50 관우 에디션 2026","50% · 루비 포트 캐스크 · 500ml","KR","한국 · 한일 협업",null,null,1],
  ["병영성의 기억 Port Cask No.1","500ml · 61.2%","KR","한국 · 한일 협업",null,null,1],
- ["Craftbros JEGI Saburomaru","크래프트브로스 × 사부로마루","KR","한국 · 한일 협업",null,null,1],
 
- ["Kavalan Solist Vinho Barrique","","TW","대만",null,null,1],
+ ["Kavalan Solist Madeira Golden Timber Sunbeam","59.4% · O My Whisky · 169/197","TW","대만",null,null,1],
  ["Kavalan Solist PX Sherry Cask","","TW","대만",null,null,1],
+ ["Kavalan Solist Moscatel","57.1% · 009/368","TW","대만",null,null,1],
+ ["Kavalan Solist Vinho Barrique","","TW","대만",null,null,1],
+ ["Kavalan Solist Oloroso Asian Palette Bishop","56.3% · 219/431","TW","대만",null,null,1],
  ["Kavalan Solist Port Cask Strength","","TW","대만",null,null,1],
 
+ ["George T. Stagg 2025 Release","","BOURBON","버번 · 테네시",null,null,1],
+ ["Jack Daniel’s × McLaren Halo MK1","58.7% · 1L","BOURBON","버번 · 테네시",null,null,1],
+ ["Maker’s Mark Cellar Aged 2026","56.1%","BOURBON","버번 · 테네시",null,null,1],
+ ["Maker’s Mark Cask Strength 2025","콜라와 섞었을 때 특히 좋았음","BOURBON","버번 · 테네시",null,null,1],
+ ["Willett Family Estate Small Batch Bourbon 4 Year Old 2026","63.2%","BOURBON","버번 · 테네시",null,null,1],
+ ["Willett Family Estate Single Barrel Bourbon 8 Year Old","63.4% · #7903","BOURBON","버번 · 테네시",null,null,1],
+ ["Blanton’s Straight From The Barrel","65.5% · 2026.07.20 · #996","BOURBON","버번 · 테네시",null,null,1],
+ ["Blanton’s Gold Edition","","BOURBON","버번 · 테네시",null,null,1],
+ ["Blanton’s Single Barrel","","BOURBON","버번 · 테네시",null,null,1],
+ ["Booker’s 2024-01E","3종 비교 중 1위","BOURBON","버번 · 테네시",null,null,1],
+ ["Elijah Craig Barrel Proof Batch A123","","BOURBON","버번 · 테네시",null,null,1],
+ ["Elijah Craig Barrel Proof Batch A124","59.5% · 10년 9개월","BOURBON","버번 · 테네시",null,null,1],
+ ["Woodford Reserve Master’s Collection Sweet Oak Bourbon","","BOURBON","버번 · 테네시",null,null,1],
+ ["Woodford Reserve","","BOURBON","버번 · 테네시",null,null,1],
+ ["Jack Daniel’s Single Barrel Barrel Strength","바나나 향이 분명해 호감","BOURBON","버번 · 테네시",null,null,1],
+ ["Russell’s Reserve 13 Year Old 2025 Release","","BOURBON","버번 · 테네시",null,null,1],
+ ["Angel’s Envy Cask Strength 2025","61.3% · 포트 피니시","BOURBON","버번 · 테네시",null,null,1],
+ ["Larceny Barrel Proof B525","58.7%","BOURBON","버번 · 테네시",null,null,1],
  ["Wild Turkey Rare Breed","","BOURBON","버번 · 테네시",null,null,1],
  ["Wild Turkey 12 Year Old","","BOURBON","버번 · 테네시",null,null,1],
- ["Michter’s US★1 Bourbon","","BOURBON","버번 · 테네시",null,null,1],
- ["Michter’s Bomberger’s Declaration 2025","재시음으로 78 → 81 상향","BOURBON","버번 · 테네시",81,null,1],
- ["Jack Daniel’s Single Barrel Barrel Strength","바나나 향이 분명해 호감","BOURBON","버번 · 테네시",null,null,1],
- ["Blanton’s Single Barrel","","BOURBON","버번 · 테네시",null,null,1],
- ["Blanton’s Gold Edition","","BOURBON","버번 · 테네시",null,null,1],
- ["Woodford Reserve","","BOURBON","버번 · 테네시",null,null,1],
- ["Woodford Reserve Master’s Collection Sweet Oak Bourbon","","BOURBON","버번 · 테네시",null,null,1],
- ["Maker’s Mark Cask Strength 2025","콜라와 섞었을 때 특히 좋았음","BOURBON","버번 · 테네시",null,null,1],
- ["Four Roses Small Batch Select","","BOURBON","버번 · 테네시",null,null,1],
- ["Booker’s","3종 비교 중 1위","BOURBON","버번 · 테네시",null,null,1],
- ["Rowan’s Creek","","BOURBON","버번 · 테네시",null,null,1],
- ["Weller 12 Year Old","","BOURBON","버번 · 테네시",null,null,1],
+ ["Wild Turkey Master’s Keep Beacon","59%","BOURBON","버번 · 테네시",null,null,1],
  ["Noah’s Mill","","BOURBON","버번 · 테네시",null,null,1],
- ["Elijah Craig Barrel Proof Batch A123","","BOURBON","버번 · 테네시",null,null,1],
- ["Russell’s Reserve 13 Year Old 2025 Release","","BOURBON","버번 · 테네시",null,null,1],
- ["George T. Stagg 2025 Release","","BOURBON","버번 · 테네시",null,null,1],
+ ["Weller Full Proof","57%","BOURBON","버번 · 테네시",null,null,1],
+ ["Weller 12 Year Old","","BOURBON","버번 · 테네시",null,null,1],
+ ["Michter’s Bomberger’s Declaration 2025","재시음으로 78 → 81 상향","BOURBON","버번 · 테네시",81,null,1],
+ ["Four Roses Small Batch Select","","BOURBON","버번 · 테네시",null,null,1],
+ ["Evan Williams 12 Year Old 101 Proof","50.5%","BOURBON","버번 · 테네시",null,null,1],
+ ["Evan Williams Single Barrel Vintage 2014","43.3%","BOURBON","버번 · 테네시",null,null,1],
+ ["Michter’s US★1 Bourbon","","BOURBON","버번 · 테네시",null,null,1],
+ ["Rowan’s Creek","","BOURBON","버번 · 테네시",null,null,1],
 
- ["Russell’s Reserve Single Barrel Rye","","RYE","라이",null,null,1],
+ ["Willett Family Estate Single Barrel Rye 11 Year Old","67.1%","RYE","라이",null,null,1],
  ["Willett Family Estate Rye","허브·독특한 캐릭터 선호","RYE","라이",null,null,1],
- ["High West A Midwinter Night’s Dram Act 11 Scene 10","","RYE","라이",null,null,1],
  ["Woodford Reserve Barrel Strength Rye","","RYE","라이",null,null,1],
  ["Michter’s Barrel Strength Rye","","RYE","라이",null,null,1],
- ["Willett Family Estate Single Barrel Rye 11 Year Old","67.1%","RYE","라이",null,null,1],
+ ["High West A Midwinter Night’s Dram Act 11 Scene 10","","RYE","라이",null,null,1],
+ ["Russell’s Reserve Single Barrel Rye","","RYE","라이",null,null,1],
+
+ ["Michel Couvreur Shinsegae Edition","53% · 신세계면세점 단독 · PX+레어 피노 셰리 · 262/850","WORLD","유럽 · 기타 월드",null,null,1],
+ ["Michel Couvreur Overaged","52%","WORLD","유럽 · 기타 월드",null,null,1],
+ ["Michel Couvreur Blossoming","45% · 올드 셰리드","WORLD","유럽 · 기타 월드",null,null,1],
+ ["The Lakes Whiskymaker’s Reserve No.7","52% · 잉글랜드","WORLD","유럽 · 기타 월드",null,null,1],
+ ["Natterjack Irish Whiskey Cask Strength 2024","63%","WORLD","유럽 · 기타 월드",null,null,1],
+
+ ["샤토 가로 바 아르마냑 1992 CS","52.5% · 코리아 브랜디 소사이어티 단독 · 500ml","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["로리셰스 셀렉션 1970’s 코냑","49.8% · 코리아 브랜디 소사이어티 단독","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["Hennessy XO","40% · 트래블 리테일","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["Daniel Bouju Royal Brut de Fût","꼬냑","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["Rémy Martin VSOP","40% · 1L","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["몽로 CS 올로로소 셰리 캐스크 No.101","59% · 예산 사과 브랜디 · 176/399 · 500ml","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["Liquid Treasures Rum Session No.12 Caribbean Rum 30 Year Old","60.5%","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["포엣츠 락 와일드 가든 더블캐스크 소주","47% · #268/333 · 500ml","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["Kweichow Moutai","53% · 500ml","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
+ ["Luzhou Laojiao 자사 대곡","해외 수출용","SPIRIT","브랜디 · 소주 · 기타",null,null,1],
 ];
 
 const KO = {
